@@ -1099,3 +1099,30 @@ AIエージェントはこのファイルを読み込み、以下の「AIエー�
 
 - [x] **Appendix C ラグランジュの未定乗数法 (Lagrange Multipliers)**
   - ノートブック: `appendix/appendix_c.ipynb`
+
+---
+
+## 🔄 最新AIモデル定期再監修・モダナイズキュー (Modernization Re-queue)
+
+過去の初期世代モデル・旧ツール環境で完了済み（`[x]`）となった章・節について、最新AIモデルおよび最新 Python/NumPy/SciPy/Matplotlib 環境水準で再監修・全面刷新するためのキューです。
+
+### 第1回定期再監修（2026-12-01 実施完了）
+- [x] **🔄 [最新モデル再監修・刷新] 20.4 Guided Diffusion** (`20/20.4_Guided_Diffusion.ipynb`, `common/guided_diffusion.py`, `tests/test_ch20_guided_diffusio.py`)
+  - `common/assets/ch20_fig_20_8.png`, `ch20_fig_20_9.png` 静的画像貼り付け（`PIL.Image` + `imshow`）を撤廃し、実訓練済み 8×8 パッチ拡散モデル（Naive vs RePaint）および 2D CFG モデルからの 300 DPI マルチパネル図版へ全面再生成。
+  - `TimeConditionedClassifier`（解析的入力勾配）、`ClassifierFreeGuidedModel`（全7パラメータ解析逆伝播＋`fit()` 実装）、Guidance Interval / Negative Prompting / Flow Matching / DiT 接続を追加し、`tests/test_ch20_guided_diffusio.py` を強化。
+- [x] **🔄 [最新モデル再監修・刷新] 12.3 Transformer Language Models** (`12/12.3_Transformer_Language_Models.ipynb`, `common/transformer_language_models.py`, `common/attention.py`, `tests/test_ch12_transformer_language_models.py`)
+  - 統合されていた 12.3.3・12.3.4 を独立見出し化し全5小節（12.3.1〜12.3.5）＋12.3.6 現代 LLM（RoPE / GQA / KVキャッシュ）へ全面再構築。
+  - 偽 `np.sin` 曲線・静的模式図を廃止し、実訓練済み `GPTDecoderModel` / `MaskedLanguageModel` / `Seq2SeqTransformer` / `LoRALinear` 駆動の Figure 12.15〜12.21 へ再生成。`ScaledDotProductAttention` の `-np.inf` 厳密化、KVキャッシュ等価性・解析勾配テストを強化。
+
+### 次回以降 再監修キュー（通常タスク・次回定期監修対象）
+- [ ] 🔄 [最新モデル再監修・刷新] **システム基盤刷新（全98冊 Cell 0 実行統一・`tests/` シンボリックリンク18件整理・NumPy 2.x 非推奨API解消）**
+  - コミット `2fbd625` 以降に未実行（`execution_count: null`）のまま残っている約77冊の Notebook について `jupyter nbconvert --to notebook --execute --inplace` 全セル実行・エラーゼロ検証を完走させる。
+  - `tests/` 配下の重複シンボリックリンク18件（例: `test_ch12_transformer_lan.py` 等）を整理して `TASK.md` のテスト名と一本化し、`common/calculus_of_variations.py` 等の `np.trapz` 残存を `np.trapezoid` へ統一する。
+- [ ] 🔄 [最新モデル再監修・刷新] **20.1 Forward Encoder & 20.2 Reverse Decoder（静的アセット貼り付け撤廃）** (`common/forward_encoder.py`, `common/reverse_decoder.py`, `20/20.1_*.ipynb`, `20/20.2_*.ipynb`)
+  - `common/assets/ch20_fig_20_1.png` 〜 `ch20_fig_20_7.png` の `Image.open` + `imshow` 依存を完全撤廃し、実シミュレーションによる 300 DPI 図版再生成・視覚検収を実施する。
+- [ ] 🔄 [最新モデル再監修・刷新] **17章 GAN・18章 Normalizing Flows・19章 Autoencoders（生成モデル群の現代化＆静的アセット撤廃）** (`common/image_gans.py`, `common/coupling_flows.py`, `common/autoregressive_flows.py`, `common/continuous_flows.py`, `common/deterministic_autoencoders.py`, `common/variational_autoencoders.py`)
+  - `common/assets/` に依存する約60枚の静的図版呼び出しを順次シミュレーション駆動図版へ置き換え、ヤコビアン行列式・WGAN-GP 勾配ノルム・VAE ELBO 分解等の数理不変条件テストを追加する。
+- [ ] 🔄 [最新モデル再監修・刷新] **12.1 Attention・12.2 Natural Language・12.4 Multimodal Transformers（解説深化＆実モデル駆動図版化）** (`12/12.1_*.ipynb`, `12/12.2_*.ipynb`, `12/12.4_*.ipynb`)
+  - 解説が希薄な `12.2`（Markdown 5,884文字）・`12.1`（7,527文字）・`12.4`（7,831文字）を最新モデル水準へ拡充し、実訓練モデルを用いた注意重み・BPEトークナイズ・ViTパッチ埋め込み検証を追加する。
+- [ ] 🔄 [最新モデル再監修・刷新] **解説が希薄な初期・中盤節の全面書き直し（1.1 The Impact of Deep Learning, 7.4 Normalization, 11.3 Sequence Models）** (`1/1.1_*.ipynb`, `7/7.4_*.ipynb`, `11/11.3_*.ipynb`)
+  - Markdown 4,900〜5,300文字規模に留まっている 3 節について、現代 AI（Foundation Models, Pre-RMSNorm/LayerNorm ヤコビアン解析, SSM/Mamba と隠れマルコフモデルの接続）を踏まえた完全自己完結型 Notebook へ刷新する。

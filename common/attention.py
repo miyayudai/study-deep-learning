@@ -94,7 +94,10 @@ class ScaledDotProductAttention:
         # Q K^T: (N, M)
         scores = (Q @ K.T) * self.scale
         if mask is not None:
-            scores = np.where(mask, -1e9, scores)
+            mask_bool = np.asarray(mask, dtype=bool)
+            all_masked = np.all(mask_bool, axis=-1, keepdims=True)
+            safe_mask = np.where(all_masked, False, mask_bool)
+            scores = np.where(safe_mask, -np.inf, scores)
 
         A = softmax(scores, axis=-1)  # Softmax along keys dimension
         Y = A @ V                     # (N, D_v)

@@ -1,7 +1,7 @@
 # Deep Learning: Foundations and Concepts (Bishop & Bishop 2024) Python Implementation
 
-[![Python](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-1320%20passed-success.svg)](tests/)
+[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://www.python.org/)
+[![Tests](https://img.shields.io/badge/tests-1339%20passed-success.svg)](tests/)
 [![Status](https://img.shields.io/badge/Curriculum-100%25%20Completed-brightgreen.svg)](TASK.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -25,8 +25,8 @@ Christopher M. Bishop & Hugh Bishop による深層学習の世界的名著『**
    - **実装・数値問題**: 核心アルゴリズムを `None` / `# YOUR CODE HERE` とした穴埋めコードセルと、直後に自己検証可能な `assert` テストセルを完備。
 5. **高品質な共通機械学習ライブラリ `deep_learning` (`common`)**
    - `pip install -e .` でインストール可能。PRML/Deep Learningの基盤アルゴリズム（最適化、分布族、サンプラー、可視化ユーティリティ）を統一APIで提供。
-6. **包括的テストスイート (1,320 Tests Passing, 100% Pass Rate)**
-   - 数学的整合性（勾配の一致、直交性、確率密度の正規化、不偏性、境界値）を検証する1,320件の単体テストが整備されており、`pytest tests` により高速・確実に全件パスします。
+6. **包括的テストスイート (1,339 Tests Passing, 100% Pass Rate)**
+   - 数学的整合性（勾配の一致、直交性、確率密度の正規化、不偏性、境界値）を検証する1,339件の単体テストが整備されており、`pytest tests` により高速・確実に全件パスします。
 
 ---
 
@@ -58,7 +58,7 @@ my_DeepLearning/
 ├── common/          # 共通機械学習基盤パッケージ (アルゴリズム・可視化・最適化・データ)
 ├── result/          # 再現図版保存ディレクトリ (Figure 1.1 〜 20.9, 425+ images)
 ├── scripts/         # ノートブック自動生成・検証用スクリプト群
-├── tests/           # 統合・単体テストスイート (1,320 tests passing)
+├── tests/           # 統合・単体テストスイート (1,339 tests passing)
 ├── pyproject.toml   # PEP 517/621 パッケージ定義ファイル
 ├── requirements.txt # 依存パッケージ一覧
 └── TASK.md          # 全章・全小節の進捗・仕様管理タスク定義 (98/98 ユニット完了)
@@ -86,7 +86,7 @@ pip install -e .
 
 ```bash
 pytest tests/ -v
-# 1,320 passed
+# 1,339 passed
 ```
 
 ---
@@ -330,11 +330,11 @@ pytest tests/ -v
 
 ## 🛠️ 技術スタック
 
-- **言語**: Python 3.9+
+- **言語**: Python 3.10+
 - **数値計算・科学技術**: `numpy`, `scipy`, `pandas`
 - **可視化**: `matplotlib`, `seaborn`
 - **機械学習・画像処理**: `scikit-learn`, `pillow`
-- **テスト・品質管理**: `pytest` (1,320 tests)
+- **テスト・品質管理**: `pytest` (1,339 tests)
 - **環境構築**: Google Colab 1-click execution ready
 
 ---
